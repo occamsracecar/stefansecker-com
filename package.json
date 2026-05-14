@@ -3,18 +3,22 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev",
+    "dev": "npm run sync-images && next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sync-images": "mkdir -p public/cloned-site-images && find cloned_site/images -maxdepth 1 -type f -exec cp {} public/cloned-site-images/ \\;",
+    "ingest-content": "python3 scripts/ingest_clone_to_markdown.py",
+    "prebuild": "npm run sync-images"
   },
   "dependencies": {
+    "framer-motion": "^12.38.0",
     "gray-matter": "^4.0.3",
+    "html-react-parser": "^6.1.0",
+    "lucide-react": "^1.14.0",
     "next": "16.2.6",
     "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-markdown": "^10.1.0",
-    "remark-gfm": "^4.0.1"
+    "react-dom": "19.2.4"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

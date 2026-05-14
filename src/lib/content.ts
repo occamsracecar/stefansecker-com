@@ -1,84 +1,84 @@
-import fs from "node:fs/promises";
+import fs from "node:fs";
 import path from "node:path";
-
 import matter from "gray-matter";
-
-/** Frontmatter fields shared by blog posts and case studies. */
-export type ContentMeta = {
-  /** URL slug derived from the markdown filename. */
-  slug: string;
-  /** Display title for listings and the `<title>` tag. */
-  title: string;
-  /** Short summary for SEO cards and index pages. */
-  description: string;
-  /** ISO date string used for sorting and display. */
-  date: string;
-};
-
-export type ContentDocument = {
-  meta: ContentMeta;
-  /** Markdown body without frontmatter. */
-  body: string;
-};
 
 const CONTENT_ROOT = path.join(process.cwd(), "content");
 
+export type ContentCollection = "blog" | "case-studies";
+
+export type ContentFrontmatter = {
+  slug: string;
+  title: string;
+  description: string;
+  collection: ContentCollection;
+  publishedOn?: string;
+};
+
+export type ContentDocument = ContentFrontmatter & {
+  /** HTML migrated from Squarespace (tables, inline styles, figures). */
+  html: string;
+};
+
 /**
- * Lists markdown `.md` files in `content/<subdir>` and parses frontmatter + body for each.
- *
- * @param subdir - Folder under `content/`, e.g. `blog` or `case-studies`.
- * @returns Parsed documents sorted by `date` descending (newest first).
+ * Returns every Markdown slug for a collection directory.
  */
-export async function listMarkdownCollection(
-  subdir: string,
-): Promise<ContentDocument[]> {
-  const dir = path.join(CONTENT_ROOT, subdir);
-  const entries = await fs.readdir(dir);
-  const files = entries.filter((f) => f.endsWith(".md"));
-  const docs: ContentDocument[] = [];
-
-  for (const file of files) {
-    const slug = file.replace(/\.md$/, "");
-    const raw = await fs.readFile(path.join(dir, file), "utf8");
-    const { data, content } = matter(raw);
-    docs.push({
-      meta: {
-        slug,
-        title: String(data.title ?? slug),
-        description: String(data.description ?? ""),
-        date: String(data.date ?? ""),
-      },
-      body: content.trim(),
-    });
-  }
-
-  return docs.sort((a, b) => (a.meta.date < b.meta.date ? 1 : -1));
+export function getContentSlugs(collection: ContentCollection): string[] {
+  const dir = path.join(CONTENT_ROOT, collection);
+  if (!fs.existsSync(dir)) return [];
+  return fs
+    .readdirSync(dir)
+    .filter((f) => f.endsWith(".md"))
+    .map((f) => f.replace(/\.md$/, ""));
 }
 
 /**
- * Loads a single markdown file by slug or returns `null` if missing.
- *
- * @param subdir - Folder under `content/`.
- * @param slug - Filename without `.md`.
+ * Loads a single Markdown document with YAML frontmatter and HTML body.
  */
-export async function getMarkdownDocument(
-  subdir: string,
+export function getContentDocument(
+  collection: ContentCollection,
   slug: string,
-): Promise<ContentDocument | null> {
-  const filePath = path.join(CONTENT_ROOT, subdir, `${slug}.md`);
-  try {
-    const raw = await fs.readFile(filePath, "utf8");
-    const { data, content } = matter(raw);
-    return {
-      meta: {
-        slug,
-        title: String(data.title ?? slug),
-        description: String(data.description ?? ""),
-        date: String(data.date ?? ""),
-      },
-      body: content.trim(),
-    };
-  } catch {
-    return null;
-  }
+): ContentDocument | null {
+  const filePath = path.join(CONTENT_ROOT, collection, `${slug}.md`);
+  if (!fs.existsSync(filePath)) return null;
+  const raw = fs.readFileSync(filePath, "utf8");
+  const { data, content } = matter(raw);
+  const fm = data as Partial<ContentFrontmatter>;
+  if (!fm.slug || !fm.title || !fm.description || !fm.collection) return null;
+  return {
+    slug: fm.slug,
+    title: fm.title,
+    description: fm.description,
+    collection: fm.collection,
+    publishedOn: fm.publishedOn,
+    html: content.trim(),
+  };
+}
+
+/**
+ * Lists all documents in a collection sorted by filename (slug) for stable ordering.
+ */
+export function listContentDocuments(
+  collection: ContentCollection,
+): ContentDocument[] {
+  return getContentSlugs(collection)
+    .sort()
+    .map((slug) => getContentDocument(collection, slug))
+    .filter((doc): doc is ContentDocument => doc !== null);
+}
+
+/**
+ * Lists frontmatter only (no HTML body) for index cards and navigation previews.
+ */
+export function listContentSummaries(
+  collection: ContentCollection,
+): ContentFrontmatter[] {
+  return listContentDocuments(collection).map(
+    ({ slug, title, description, collection: c, publishedOn }) => ({
+      slug,
+      title,
+      description,
+      collection: c,
+      publishedOn,
+    }),
+  );
 }

@@ -1,94 +1,61 @@
+import { LegacyHtmlBody } from "@/components/LegacyHtmlBody";
+import { getContentDocument, getContentSlugs } from "@/lib/content";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-
-import { MarkdownBody } from "@/components/MarkdownBody";
-import { formatIsoDate } from "@/lib/date";
-import { getMarkdownDocument, listMarkdownCollection } from "@/lib/content";
-import { SITE_BRAND, SITE_URL } from "@/lib/site";
-import type { Metadata } from "next";
 
 type CaseStudyPageProps = {
   params: Promise<{ slug: string }>;
 };
 
 /**
- * Static generation input derived from markdown filenames in `content/case-studies`.
+ * Declares the static params for all Markdown case study routes.
  */
-export async function generateStaticParams() {
-  const docs = await listMarkdownCollection("case-studies");
-  return docs.map((doc) => ({ slug: doc.meta.slug }));
+export function generateStaticParams() {
+  return getContentSlugs("case-studies").map((slug) => ({ slug }));
 }
 
 /**
- * SEO metadata for individual case study detail routes.
+ * Builds page-level metadata for an individual case study.
  */
 export async function generateMetadata({
   params,
 }: CaseStudyPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const doc = await getMarkdownDocument("case-studies", slug);
-  if (!doc) return {};
-
-  const canonical = `${SITE_URL}/case-studies/${slug}`;
-
+  const study = getContentDocument("case-studies", slug);
+  if (!study) return {};
   return {
-    title: doc.meta.title,
-    description: doc.meta.description,
-    alternates: { canonical },
-    openGraph: {
-      title: doc.meta.title,
-      description: doc.meta.description,
-      url: canonical,
-      type: "article",
-      publishedTime: doc.meta.date,
-    },
-    twitter: {
-      title: doc.meta.title,
-      description: doc.meta.description,
-    },
+    title: study.title,
+    description: study.description,
   };
 }
 
 /**
- * Renders a single case study article from markdown content.
+ * Renders a case study from `content/case-studies/<slug>.md` (YAML + HTML body).
  */
 export default async function CaseStudyPage({ params }: CaseStudyPageProps) {
   const { slug } = await params;
-  const doc = await getMarkdownDocument("case-studies", slug);
-  if (!doc) notFound();
+  const study = getContentDocument("case-studies", slug);
+  if (!study) notFound();
 
   return (
-    <main id="main-content" className="flex-1">
-      <article className="mx-auto max-w-3xl px-4 py-14 sm:px-6 sm:py-20">
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color-mix(in_oklab,var(--foreground)_52%,transparent)]">
-          <Link href="/case-studies" className="hover:text-[var(--foreground)]">
-            Case Studies
-          </Link>{" "}
-          · {formatIsoDate(doc.meta.date)}
-        </p>
-        <h1 className="mt-4 font-serif text-4xl font-medium tracking-tight text-[var(--foreground)] sm:text-[2.25rem] sm:leading-[1.15]">
-          {doc.meta.title}
-        </h1>
-        {doc.meta.description ? (
-          <p className="mt-5 text-lg leading-relaxed text-[color-mix(in_oklab,var(--foreground)_72%,transparent)]">
-            {doc.meta.description}
-          </p>
+    <div className="mx-auto max-w-3xl px-6 py-20 lg:px-8">
+      <Link
+        className="text-sm font-semibold text-faint transition hover:text-accent"
+        href="/case-studies"
+      >
+        ← Case studies
+      </Link>
+      <header className="mt-10 text-left">
+        {study.publishedOn ? (
+          <p className="text-xs font-medium text-faint">{study.publishedOn}</p>
         ) : null}
-
-        <div className="mt-10">
-          <MarkdownBody markdown={doc.body} />
-        </div>
-
-        <div className="mt-14 border-t border-[color-mix(in_oklab,var(--foreground)_12%,transparent)] pt-10">
-          <p className="text-sm text-[color-mix(in_oklab,var(--foreground)_62%,transparent)]">
-            Want help applying this to your team?{" "}
-            <Link className="font-semibold text-[var(--accent)] underline" href="/contact">
-              Contact {SITE_BRAND}
-            </Link>
-            .
-          </p>
-        </div>
-      </article>
-    </main>
+        <h1 className="mt-2 text-[clamp(1.75rem,3vw+1rem,2.5rem)] font-bold tracking-[-0.035em] text-fg sm:text-4xl">
+          {study.title}
+        </h1>
+        <p className="mt-4 text-base leading-relaxed text-muted sm:text-lg">{study.description}</p>
+      </header>
+      <LegacyHtmlBody html={study.html} tiltImages />
+    </div>
   );
 }

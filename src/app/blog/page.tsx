@@ -1,64 +1,56 @@
+import { listContentSummaries } from "@/lib/content";
+import type { Metadata } from "next";
 import Link from "next/link";
 
-import { formatIsoDate } from "@/lib/date";
-import { listMarkdownCollection } from "@/lib/content";
-import { SITE_BRAND } from "@/lib/site";
-import type { Metadata } from "next";
-
-/**
- * SEO metadata for the blog index route.
- */
 export const metadata: Metadata = {
   title: "Blog",
-  description: `Articles on SaaS growth, paid search, virality, and tooling — ${SITE_BRAND}.`,
-  alternates: { canonical: "/blog" },
+  description: "Articles on growth, paid search, viral loops, and tooling.",
 };
 
+const postCardClass =
+  "group flex flex-col rounded-xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm transition hover:border-accent/25 hover:bg-white/[0.06]";
+
 /**
- * Blog listing page showing every markdown article sorted newest-first.
+ * Blog index driven by Markdown files in `content/blog/`.
  */
-export default async function BlogIndexPage() {
-  const posts = await listMarkdownCollection("blog");
+export default function BlogIndexPage() {
+  const posts = listContentSummaries("blog");
 
   return (
-    <main id="main-content" className="flex-1">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[var(--foreground)] sm:text-5xl">
+    <div className="mx-auto max-w-5xl px-6 py-24 lg:px-8">
+      <header className="max-w-2xl">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-faint">Resources</p>
+        <h1 className="mt-4 text-[clamp(2rem,4vw+1rem,2.75rem)] font-bold tracking-[-0.035em] text-fg">
           Blog
         </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[color-mix(in_oklab,var(--foreground)_72%,transparent)]">
-          SaaS growth strategy notes — paid acquisition, viral loops, and honest tooling reviews.
-        </p>
-        <ul className="mt-12 space-y-6">
-          {posts.map((post) => (
-            <li key={post.meta.slug}>
-              <article className="rounded-2xl border border-[color-mix(in_oklab,var(--foreground)_14%,transparent)] bg-[color-mix(in_oklab,var(--foreground)_4%,transparent)] p-6 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md sm:p-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[color-mix(in_oklab,var(--foreground)_52%,transparent)]">
-                  {formatIsoDate(post.meta.date)}
-                </p>
-                <h2 className="mt-3 font-serif text-2xl font-medium tracking-tight text-[var(--foreground)]">
-                  <Link href={`/blog/${post.meta.slug}`} className="hover:underline">
-                    {post.meta.title}
-                  </Link>
-                </h2>
-                {post.meta.description ? (
-                  <p className="mt-3 text-[color-mix(in_oklab,var(--foreground)_74%,transparent)]">
-                    {post.meta.description}
-                  </p>
-                ) : null}
-                <div className="mt-5">
-                  <Link
-                    href={`/blog/${post.meta.slug}`}
-                    className="text-sm font-semibold text-[var(--accent)] underline decoration-[color-mix(in_oklab,var(--accent)_45%,transparent)] underline-offset-4 hover:decoration-[var(--accent)]"
-                  >
-                    Read article →
-                  </Link>
-                </div>
-              </article>
-            </li>
-          ))}
-        </ul>
+      </header>
+
+      <div className="mt-16 grid gap-8 md:grid-cols-2">
+        {posts.map((post) => (
+          <article className={postCardClass} key={post.slug}>
+            {post.publishedOn ? (
+              <p className="text-xs font-medium text-faint">{post.publishedOn}</p>
+            ) : null}
+            <h2 className="mt-2 text-left text-xl font-semibold tracking-tight text-fg">
+              <Link
+                className="transition group-hover:text-accent"
+                href={`/blog/${post.slug}`}
+              >
+                {post.title}
+              </Link>
+            </h2>
+            <p className="mt-3 flex-1 text-left text-sm leading-relaxed text-muted">
+              {post.description}
+            </p>
+            <Link
+              className="mt-6 inline-flex items-center text-sm font-semibold text-accent transition hover:text-accent-hover"
+              href={`/blog/${post.slug}`}
+            >
+              Read more →
+            </Link>
+          </article>
+        ))}
       </div>
-    </main>
+    </div>
   );
 }

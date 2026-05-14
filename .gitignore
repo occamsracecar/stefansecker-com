@@ -1,5 +1,8 @@
 # See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
 
+# Local tooling (nested metadata; do not publish)
+.git-internal/
+
 # dependencies
 /node_modules
 /.pnp
@@ -40,5 +43,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
-# Local git repository storage (works around environments that cannot create .git/hooks)
-.git-internal/
+# Generated from cloned_site/images during `npm run build`
+/public/cloned-site-images/

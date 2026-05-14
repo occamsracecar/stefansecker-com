@@ -1,49 +1,62 @@
 import Link from "next/link";
-
-import { CONTACT_EMAIL, NAV_LINKS, SITE_BRAND, SITE_NAME } from "@/lib/site";
+import {
+  FOOTER_EXPLORE,
+  FOOTER_RESOURCES,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_TAGLINE,
+} from "@/lib/site";
 
 /**
- * Site footer with secondary navigation and a lightweight legal/copyright line.
+ * Site-wide footer with two link columns and a brand column, modeled on stefansecker.com’s IA.
  */
 export function SiteFooter() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-[color-mix(in_oklab,var(--foreground)_12%,transparent)] py-12">
-      <div className="mx-auto grid max-w-6xl gap-10 px-4 sm:grid-cols-2 sm:px-6 lg:grid-cols-3">
-        <div>
-          <p className="font-semibold text-[var(--foreground)]">{SITE_BRAND}</p>
-          <p className="mt-2 text-sm leading-relaxed text-[color-mix(in_oklab,var(--foreground)_58%,transparent)]">
-            Strategic growth for SaaS teams — experiments that respect constraints and compound over time.
-          </p>
+    <footer className="border-t border-white/10 bg-canvas">
+      <div className="mx-auto grid w-full max-w-5xl gap-12 px-6 py-16 md:grid-cols-3 lg:px-8">
+        <div className="space-y-4">
+          <div>
+            <p className="text-sm font-semibold tracking-tight text-fg">{SITE_NAME}</p>
+            <p className="text-xs font-medium uppercase tracking-[0.2em] text-faint">
+              {SITE_TAGLINE}
+            </p>
+          </div>
+          <p className="max-w-sm text-sm leading-relaxed text-muted">{SITE_DESCRIPTION}</p>
         </div>
+
         <div>
-          <p className="text-sm font-semibold text-[var(--foreground)]">Explore</p>
-          <ul className="mt-3 space-y-2 text-sm">
-            {NAV_LINKS.map((item) => (
+          <p className="text-xs font-semibold uppercase tracking-wide text-faint">Explore</p>
+          <ul className="mt-4 space-y-3 text-sm text-muted">
+            {FOOTER_EXPLORE.map((item) => (
               <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="text-[color-mix(in_oklab,var(--foreground)_72%,transparent)] transition-colors hover:text-[var(--foreground)]"
-                >
+                <Link className="transition-colors hover:text-accent" href={item.href}>
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
         </div>
+
         <div>
-          <p className="text-sm font-semibold text-[var(--foreground)]">Contact</p>
-          <a
-            className="mt-3 inline-block text-sm font-semibold text-[var(--accent)] underline decoration-[color-mix(in_oklab,var(--accent)_45%,transparent)] underline-offset-4 hover:decoration-[var(--accent)]"
-            href={`mailto:${CONTACT_EMAIL}`}
-          >
-            {CONTACT_EMAIL}
-          </a>
+          <p className="text-xs font-semibold uppercase tracking-wide text-faint">Resources</p>
+          <ul className="mt-4 space-y-3 text-sm text-muted">
+            {FOOTER_RESOURCES.map((item) => (
+              <li key={item.href}>
+                <Link className="transition-colors hover:text-accent" href={item.href}>
+                  {item.label}
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
-      <div className="mx-auto mt-10 max-w-6xl px-4 text-center text-xs text-[color-mix(in_oklab,var(--foreground)_48%,transparent)] sm:px-6 sm:text-left">
-        © {year} {SITE_NAME}. All rights reserved.
+
+      <div className="border-t border-white/5">
+        <div className="mx-auto flex max-w-5xl px-6 py-6 text-xs text-faint lg:px-8">
+          <p>© {year} {SITE_NAME}. All rights reserved.</p>
+        </div>
       </div>
     </footer>
   );

@@ -1,58 +1,31 @@
-import type { Metadata } from "next";
-import { DM_Sans, Instrument_Serif } from "next/font/google";
-
 import { SiteFooter } from "@/components/SiteFooter";
-import { SiteHeader } from "@/components/SiteHeader";
-import {
-  SITE_BRAND,
-  SITE_DESCRIPTION,
-  SITE_URL,
-} from "@/lib/site";
-
+import { SiteNavbar } from "@/components/SiteNavbar";
+import { SITE_DESCRIPTION, SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import type { Metadata } from "next";
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
 });
 
-const instrumentSerif = Instrument_Serif({
-  variable: "--font-instrument-serif",
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: "400",
 });
 
-/**
- * Global metadata for SEO, Open Graph, and Twitter cards using the canonical site URL.
- */
 export const metadata: Metadata = {
-  metadataBase: new URL(SITE_URL),
+  metadataBase: new URL("https://stefansecker.com"),
   title: {
-    default: SITE_BRAND,
-    template: `%s · ${SITE_BRAND}`,
+    default: `${SITE_NAME} — ${SITE_TAGLINE}`,
+    template: `%s — ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  openGraph: {
-    title: SITE_BRAND,
-    description: SITE_DESCRIPTION,
-    url: SITE_URL,
-    siteName: SITE_BRAND,
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: SITE_BRAND,
-    description: SITE_DESCRIPTION,
-  },
-  alternates: {
-    canonical: SITE_URL,
-  },
 };
 
 /**
- * Root layout wrapping all routes with shared fonts, header, and footer chrome.
+ * Root layout: Geist Sans + Mono, dark canvas, global chrome.
  */
 export default function RootLayout({
   children,
@@ -61,12 +34,12 @@ export default function RootLayout({
 }>) {
   return (
     <html
+      className={`${geistSans.variable} ${geistMono.variable} h-full scroll-smooth antialiased`}
       lang="en"
-      className={`${dmSans.variable} ${instrumentSerif.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans">
-        <SiteHeader />
-        {children}
+      <body className="flex min-h-full flex-col bg-canvas text-base leading-relaxed text-muted">
+        <SiteNavbar />
+        <main className="flex-1">{children}</main>
         <SiteFooter />
       </body>
     </html>

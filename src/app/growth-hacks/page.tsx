@@ -1,52 +1,62 @@
-import Link from "next/link";
-
-import { GROWTH_HACK_CARDS } from "@/lib/growth-hacks";
-import { SITE_BRAND } from "@/lib/site";
+import { GrowthHackFlipCard } from "@/components/GrowthHackFlipCard";
+import {
+  GROWTH_HACK_DECK_BACK_SRC,
+  listGrowthHackCards,
+} from "@/lib/growth-hacks";
 import type { Metadata } from "next";
 
-/**
- * SEO metadata for the Growth Hacks collection route.
- */
 export const metadata: Metadata = {
-  title: "Growth Hacks",
-  description: `A curated set of growth experiments and mental models — ${SITE_BRAND}.`,
-  alternates: { canonical: "/growth-hacks" },
+  title: "Growth hacks",
+  description:
+    "Growth Hack Collection — flip cards with examples from stefansecker.com.",
 };
 
 /**
- * Growth hacks collection page mapping cards to deep links inside the migrated content library.
+ * Growth hacks hub: interactive flip cards matching the scraped deck content.
  */
 export default function GrowthHacksPage() {
+  const cards = listGrowthHackCards();
+
   return (
-    <main id="main-content" className="flex-1">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[var(--foreground)] sm:text-5xl">
+    <div className="mx-auto max-w-5xl px-6 py-24 lg:px-8">
+      <header className="max-w-2xl text-left">
+        <p className="text-xs font-semibold uppercase tracking-[0.28em] text-faint">Resources</p>
+        <h1 className="mt-4 text-[clamp(2rem,4vw+1rem,2.75rem)] font-bold tracking-[-0.035em] text-fg">
           Growth Hack Collection
         </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[color-mix(in_oklab,var(--foreground)_72%,transparent)]">
-          Shortcuts to the longer articles and case studies — organized as cards like the legacy Squarespace collection,
-          but routed to first-party pages on this Next.js build.
+        <p className="mt-5 text-base leading-relaxed text-muted">
+          Cards start with the deck back up; tap or press{" "}
+          <kbd className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs font-medium text-fg">
+            Enter
+          </kbd>{" "}
+          /{" "}
+          <kbd className="rounded-md border border-white/10 bg-white/[0.06] px-1.5 py-0.5 font-mono text-xs font-medium text-fg">
+            Space
+          </kbd>{" "}
+          to flip and reveal the case art. Flip again to return to the deck back. Also on{" "}
+          <a
+            className="font-semibold text-accent underline underline-offset-2 transition hover:text-accent-hover"
+            href="https://www.stefansecker.com/growth-hacks"
+            rel="noreferrer"
+            target="_blank"
+          >
+            stefansecker.com/growth-hacks
+          </a>
+          .
         </p>
+      </header>
 
-        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {GROWTH_HACK_CARDS.map((card) => (
-            <li key={card.href}>
-              <Link
-                href={card.href}
-                className="group flex h-full flex-col rounded-2xl border border-[color-mix(in_oklab,var(--foreground)_14%,transparent)] bg-[color-mix(in_oklab,var(--foreground)_4%,transparent)] p-6 transition-[transform,box-shadow] hover:-translate-y-0.5 hover:shadow-md sm:p-7"
-              >
-                <h2 className="font-serif text-lg font-medium tracking-tight text-[var(--foreground)] group-hover:underline">
-                  {card.title}
-                </h2>
-                <p className="mt-3 flex-1 text-sm leading-relaxed text-[color-mix(in_oklab,var(--foreground)_74%,transparent)]">
-                  {card.description}
-                </p>
-                <span className="mt-5 text-sm font-semibold text-[var(--accent)]">Open →</span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </main>
+      <ul className="mt-16 grid list-none gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map((card) => (
+          <li key={card.title}>
+            <GrowthHackFlipCard
+              backSrc={GROWTH_HACK_DECK_BACK_SRC}
+              frontSrc={card.frontSrc}
+              title={card.title}
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }

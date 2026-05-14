@@ -1,45 +1,29 @@
 ---
-title: "Programmatic, AI-driven SEO for sibe.io generates 1000 new signups per month"
-description: "From paid keyword limits to programmatic landing pages, AI-assisted content, and strong conversion on intent-specific queries."
-date: "2019-03-11"
+slug: programmatic-seo-b2b-saas
+title: Programmatic, AI-driven SEO for sibe.io generates 1000 new signups per month
+description: Download high-res PDF
+collection: case-studies
+publishedOn: Mar 11
 ---
 
-## Status Quo and Challenge
+<article class="legacy-html">
+<div class="article-body">
+<p class="content-cta"><a href="/s/Programmatic-SEO-case-study-Sibeio.pdf" target="_blank">
+    Download high-res PDF
+  </a></p>
 
-After seeing some initial success and increase in signups when bidding on terms like “3d viewer”, we realised that the costs will increase disproportionately when trying to scale this channel.
+<h2>Status Quo and Challenge</h2><p>After seeing some initial success and increase in signups when bidding on terms like “3d viewer”, we realised that the costs will increase disproportionately when trying to scale this channel. </p><ul><li><p><strong>Status Quo:</strong> </p><ul><li><p>No SEO done on website so far</p></li><li><p>Some blog posts published but little to no organic traffic</p></li></ul></li><li><p><strong>Goal:</strong></p><ul><li><p>Substitue paid acquisition by growing SEO traffic for effective paid keywords.</p></li><li><p>Scale lead acquisition cheaply, by implementing programmatic SEO process</p></li></ul></li></ul><h2>Solution and Results</h2><p>To efficiently create dozens of pages, we first designed a landing page template. The content was created programmatically with an AI prompt template, that only needed to insert the various 3D filetype endings in order to produce articles. </p><p>Then and expert checked the content for accuracy</p><p><strong>Results:</strong></p><ul><li><p>Rankings achieved with minimal link building,  only one week after publishing first pages</p></li><li><p>ca. 400 organic signups per month after the first month</p></li><li><p>Consistently growing traffic after launch, generating ca. 900 signups per month</p></li></ul>
 
-Status Quo:
+<figure class="content-figure"><img src="/cloned-site-images/Programmatic+SEO+results+-+Stefan+Secker.jpg" alt="" loading="lazy" decoding="async" /></figure>
 
-No SEO done on website so far
+<figure class="content-figure"><img src="/cloned-site-images/Programmatic+SEO+pages+-+Stefan+Secker.jpg" alt="" loading="lazy" decoding="async" /></figure>
 
-Some blog posts published but little to no organic traffic
+<figure class="content-figure"><img src="/cloned-site-images/AI+summary+rankings+-+Stefan+Secker.jpg" alt="" loading="lazy" decoding="async" /></figure>
 
-Goal:
+<figure class="content-figure"><img src="/cloned-site-images/Programmatic+SEO+template+-+Stefan+Secker.jpg" alt="" loading="lazy" decoding="async" /></figure>
 
-Substitue paid acquisition by growing SEO traffic for effective paid keywords.
+<figure class="content-figure"><img src="/cloned-site-images/Programmatic+SEO+process+-+Stefan+Secker.jpg" alt="" loading="lazy" decoding="async" /></figure>
 
-Scale lead acquisition cheaply, by implementing programmatic SEO process
-
-## Solution and Results
-
-To efficiently create dozens of pages, we first designed a landing page template. The content was created programmatically with an AI prompt template, that only needed to insert the various 3D filetype endings in order to produce articles.
-
-Then and expert checked the content for accuracy
-
-Results:
-
-Rankings achieved with minimal link building, only one week after publishing first pages
-
-ca. 400 organic signups per month after the first month
-
-Consistently growing traffic after launch, generating ca. 900 signups per month
-
-Traffic quickly took off. After a small dip, it kept increasing steadily for several months.
-
-Since the intent for each page was a very simple and specific use case (e.g. “open stp file”, “how to view stp file”), the conversion rate was strong. Engagement with the page also showed Google quality and helped rankings
-
-AI summaries are typically triggered by informational queries (e.g. “How to do X?”), but not by use case queries (e.g. “open file”). Optimising for both helped capture additional visibility.
-
-Structuring the pages in three simple parts, helped us create a Webflow CMS section and easily create dozens of interlinked pages
-
-Some selective building to support rankings, since DA was still almost zero.
+<p></p><p></p><p></p>
+</div>
+</article>

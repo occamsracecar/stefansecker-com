@@ -1,35 +1,28 @@
+import { ContactForm } from "@/components/ContactForm";
 import type { Metadata } from "next";
 
-import { ContactForm } from "@/components/ContactForm";
-import { SITE_BRAND } from "@/lib/site";
-
-/**
- * SEO metadata for the contact route (mirrors the legacy “Any questions?” page intent).
- */
 export const metadata: Metadata = {
   title: "Contact",
-  description: `Reach out for strategic growth advice — ${SITE_BRAND}.`,
-  alternates: { canonical: "/contact" },
+  description: "Any questions? Let me know in the form below.",
 };
 
 /**
- * Contact page providing the legacy headline plus a mailto-backed inquiry form.
+ * Contact page: headings match `cloned_site/content/contact.html`; form posts to
+ * `/api/contact` (Resend when env vars are set; dev logs otherwise).
  */
 export default function ContactPage() {
-  return (
-    <main id="main-content" className="flex-1">
-      <div className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
-        <h1 className="font-serif text-4xl font-medium tracking-tight text-[var(--foreground)] sm:text-5xl">
-          Any questions?
-        </h1>
-        <p className="mt-4 max-w-2xl text-lg leading-relaxed text-[color-mix(in_oklab,var(--foreground)_72%,transparent)]">
-          Let me know in the form below.
-        </p>
+  const fallbackEmail = process.env.NEXT_PUBLIC_CONTACT_EMAIL?.trim() || undefined;
 
-        <div className="mt-12">
-          <ContactForm />
-        </div>
+  return (
+    <div className="mx-auto max-w-3xl px-6 py-24 lg:px-8">
+      <h1 className="text-[clamp(2rem,4vw+1rem,2.75rem)] font-bold tracking-[-0.035em] text-fg">
+        Any questions?
+      </h1>
+      <p className="mt-6 text-lg leading-relaxed text-muted">Let me know in the form below</p>
+
+      <div className="mt-10 rounded-xl border border-white/10 bg-white/[0.04] p-8 backdrop-blur-sm">
+        <ContactForm fallbackEmail={fallbackEmail} />
       </div>
-    </main>
+    </div>
   );
 }
