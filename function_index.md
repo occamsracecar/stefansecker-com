@@ -71,18 +71,26 @@ Quick map for LLMs and humans: symbols and file paths.
 |--------|------|-------------|
 | `clonedSiteImageUrl` | function | Returns `/cloned-site-images/…` with basename `encodeURIComponent` for safe static paths. |
 
+## `src/lib/contactEnv.ts`
+
+| Symbol | Kind | Description |
+|--------|------|-------------|
+| `getResendEnv` | function | Reads Resend-related `process.env[...]` at runtime (avoids build-time inlining). |
+| `isResendFullyConfigured` | function | True when API key and to/from addresses are all set. |
+
 ## `src/lib/contactValidation.ts`
 
 | Symbol | Kind | Description |
 |--------|------|-------------|
-| `validateContactPayload` | function | Parses contact JSON; enforces honeypot empty + name/email/message length and format. |
+| `validateContactPayload` | function | Parses contact JSON; name/email/message length and format. |
 | `escapeHtmlForEmail` | function | Escapes user text for HTML email bodies. |
 
 ## `src/app/api/contact/route.ts`
 
 | Symbol | Kind | Description |
 |--------|------|-------------|
-| `POST` | handler | Validates body, sends via Resend when configured, dev-preview log without keys. |
+| `GET` | handler | **Development only:** JSON listing which Resend env vars are missing (no secrets). |
+| `POST` | handler | Validates body; Resend send with `reply_to` array; on Resend failure returns `RESEND_ERROR` and `details` (dev only) from API body. |
 
 ## `src/components/SiteNavbar.tsx`
 

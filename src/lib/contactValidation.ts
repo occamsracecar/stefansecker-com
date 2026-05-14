@@ -1,5 +1,5 @@
 /**
- * Server-side validation for `/api/contact` JSON bodies.
+ * Server-side validation for `/api/contact` JSON bodies (name, email, message).
  */
 
 export type ValidatedContactPayload = {
@@ -27,12 +27,6 @@ export function validateContactPayload(body: unknown): ContactValidationResult {
     return { ok: false, error: "Invalid request body." };
   }
   const o = body as Record<string, unknown>;
-
-  const honeypot =
-    typeof o.website === "string" ? o.website.trim() : "";
-  if (honeypot.length > 0) {
-    return { ok: false, error: "Invalid request." };
-  }
 
   const name = typeof o.name === "string" ? o.name.trim() : "";
   const email = typeof o.email === "string" ? o.email.trim() : "";

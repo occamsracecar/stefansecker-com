@@ -14,7 +14,7 @@ const fieldClass =
   "mt-2 w-full rounded-md border border-white/10 bg-white/[0.04] px-4 py-3 text-fg placeholder:text-faint outline-none transition focus:border-accent/80 focus:ring-1 focus:ring-accent/30";
 
 /**
- * Contact form (name, email, message) posting to `/api/contact`; includes a honeypot field.
+ * Contact form (name, email, message) posting to `/api/contact`.
  */
 export function ContactForm({ fallbackEmail }: ContactFormProps) {
   const [status, setStatus] = useState<FormStatus>("idle");
@@ -23,12 +23,14 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
     Record<"name" | "email" | "message", string>
   >>({});
   const [devPreview, setDevPreview] = useState(false);
+  const [errorDetails, setErrorDetails] = useState<string | null>(null);
 
   const onSubmit = useCallback(
     async (e: React.FormEvent<HTMLFormElement>) => {
       e.preventDefault();
       setStatus("submitting");
       setErrorMessage(null);
+      setErrorDetails(null);
       setFieldErrors({});
       setDevPreview(false);
 
@@ -37,13 +39,11 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
       const name = String(fd.get("name") ?? "").trim();
       const email = String(fd.get("email") ?? "").trim();
       const message = String(fd.get("message") ?? "").trim();
-      const website = String(fd.get("website") ?? "");
-
       try {
         const res = await fetch("/api/contact", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ name, email, message, website }),
+          body: JSON.stringify({ name, email, message }),
         });
         const data = (await res.json()) as {
           ok?: boolean;
@@ -52,6 +52,7 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
           message?: string;
           devPreview?: boolean;
           code?: string;
+          details?: string;
         };
 
         if (!res.ok || !data.ok) {
@@ -64,6 +65,7 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
                 ? "This form is not set up to send email yet."
                 : "Something went wrong."),
           );
+          setErrorDetails(typeof data.details === "string" ? data.details : null);
           setStatus("error");
           return;
         }
@@ -88,8 +90,15 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
         <p className="text-lg font-semibold">Thank you!</p>
         {devPreview ? (
           <p className="mt-3 text-sm text-muted">
-            Development mode: message was logged to the server console (Resend env
-            vars not set).
+            Local development: email was not sent. Put real values in{" "}
+            <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">.env.local</code>{" "}
+            (save the file to disk), then stop and restart{" "}
+            <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">npm run dev</code>.{" "}
+            <span className="text-faint">
+              In dev you can open{" "}
+              <code className="rounded bg-white/10 px-1.5 py-0.5 text-xs">/api/contact</code> in the
+              browser to see which variables are still empty.
+            </span>
           </p>
         ) : (
           <p className="mt-3 text-sm text-muted">
@@ -112,18 +121,6 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
 
   return (
     <form className="relative space-y-6" noValidate onSubmit={onSubmit}>
-      <div className="absolute left-[-9999px] top-0 h-px w-px overflow-hidden" aria-hidden="true">
-        <label htmlFor="contact-website">Company website</label>
-        <input
-          autoComplete="off"
-          defaultValue=""
-          id="contact-website"
-          name="website"
-          tabIndex={-1}
-          type="text"
-        />
-      </div>
-
       <div>
         <label className="block text-sm font-medium text-muted" htmlFor="contact-name">
           Name <span className="text-red-400">*</span>
@@ -180,6 +177,9 @@ export function ContactForm({ fallbackEmail }: ContactFormProps) {
           role="alert"
         >
           <p>{errorMessage}</p>
+          {errorDetails ? (
+            <p className="mt-2 border-t border-red-500/20 pt-2 font-mono text-xs text-red-100/90">{errorDetails}</p>
+          ) : null}
           {fallbackEmail ? (
             <p className="mt-2 text-muted">
               You can also email{" "}
