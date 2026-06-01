@@ -164,7 +164,7 @@ Quick map for LLMs and humans: symbols and file paths.
 
 | Symbol | Kind | Description |
 |--------|------|-------------|
-| `HomePage` | component | Dark-first homepage: hero glows, marquee; plateau/stack figures via `TiltImage` (tilt + zoom). |
+| `HomePage` | component | Homepage: AI-native growth hero, contact + LinkedIn CTAs, marquee, plateau/stack `TiltImage` figures. |
 
 ## `src/app/blog/page.tsx`
 

@@ -42,7 +42,7 @@ const heroSecondaryCtaClass =
   "inline-flex items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-sm transition hover:border-accent/45 hover:text-accent";
 
 /**
- * Marketing homepage: dark-first hero with soft radial glows; sections use subtle borders and raised surfaces.
+ * Marketing homepage: AI-native growth hero (contact + LinkedIn CTAs), soft radial glows, plateau/stack figures via TiltImage.
  * Plateau and growth-stack figures use `TiltImage` (tilt, glare, click-to-zoom).
  */
 export default function HomePage() {
@@ -69,22 +69,24 @@ export default function HomePage() {
         <div className="relative mx-auto w-full max-w-5xl px-6 text-center lg:px-8">
           <FadeIn>
             <h1 className="mx-auto max-w-4xl text-[clamp(2.25rem,5.5vw+0.5rem,3.75rem)] font-bold leading-[1.08] tracking-[-0.04em] text-fg">
-              Find channel-Fit in a one week sprint
+              AI-Native Growth Leadership for SaaS
             </h1>
-            <div className="mx-auto mt-8 max-w-2xl space-y-4 text-center text-base leading-relaxed text-muted sm:text-lg">
-              <p>
-                Most SaaS startups spend six months aimlessly experimenting with
-                channels.
-              </p>
-              <p>
-                Get to traction faster, by methodically defining and validating your
-                high potential channels.
-              </p>
-            </div>
+            <p className="mx-auto mt-8 max-w-2xl text-center text-base leading-relaxed text-muted sm:text-lg">
+              I help you outpace competitors by building growth systems, aligning
+              marketing, product, sales
+            </p>
             <div className="mt-12 flex flex-wrap items-center justify-center gap-3">
               <Link className={heroPrimaryCtaClass} href="/contact">
-                I need strategic growth advice
+                Send a message
               </Link>
+              <a
+                className={heroSecondaryCtaClass}
+                href="https://www.linkedin.com/in/stefansecker/"
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                Connect on LinkedIn
+              </a>
             </div>
           </FadeIn>
         </div>
